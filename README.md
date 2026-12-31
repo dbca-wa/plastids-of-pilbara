@@ -11,8 +11,7 @@ before and has no backend.
 
 It started life as a hand-assembled static site with browser libraries copied into
 the repository. Dependencies are now installed and updated with one command, the
-code is typed and tested, and the build, image and CI follow the same pattern as
-the Ecoinformatics' other web applications.
+code is typed and tested, and the build, image and CI follow the same pattern as Ecoinformatics' other web applications.
 
 The similarity tree is drawn with a Canvas 2D renderer that paints only the visible
 area, replacing Fabric.js. Collapse All now folds the tree to its top level and
