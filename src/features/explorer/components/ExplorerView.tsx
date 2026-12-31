@@ -1,5 +1,6 @@
 import { PageHeader, Section } from "@/shared/components/layout/Section";
 import { useSamples } from "@/shared/services/data/useSamples";
+import { TreeView } from "../tree/TreeView";
 import { SampleTable } from "./SampleTable";
 
 /** Metadata table for every sample, followed by the similarity tree. */
@@ -27,6 +28,7 @@ export const ExplorerView = () => {
 						</span>
 					</a>
 				</div>
+				<TreeView />
 			</section>
 		</Section>
 	);
