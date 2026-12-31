@@ -16,7 +16,7 @@ import { useTree } from "./useTree";
 const DOUBLE_CLICK_MS = 200;
 
 const controlClass =
-	"mx-[5px] cursor-pointer rounded-[3px] border-0 bg-[#007cba] px-[10px] py-[5px] text-white no-underline hover:bg-[#005a87] disabled:cursor-not-allowed disabled:bg-[#ccc]";
+	"mx-[5px] inline-block cursor-pointer rounded-[3px] border-0 bg-[#007cba] px-[10px] py-[5px] text-[13.3333px] leading-[normal] text-white no-underline hover:bg-[#005a87] disabled:cursor-not-allowed disabled:bg-[#ccc]";
 
 /** Width of one character in the tree's monospace font. */
 const measureCharWidth = (): number => {

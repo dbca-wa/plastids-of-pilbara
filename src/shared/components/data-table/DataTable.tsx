@@ -172,6 +172,16 @@ export const DataTable = <T,>({
 					</tbody>
 				</table>
 			</div>
+			<p
+				role="status"
+				className="mt-[1em] mb-[1em] text-[0.9em] leading-[1.5em]"
+			>
+				{visible.length === 0
+					? "Showing 0 to 0 of 0 entries"
+					: `Showing 1 to ${visible.length} of ${visible.length} entries`}
+				{visible.length < rows.length &&
+					` (filtered from ${rows.length} total entries)`}
+			</p>
 		</div>
 	);
 };
