@@ -50,7 +50,7 @@ export const PartnersStrip = () => (
 	>
 		<Container>
 			<h2 id="partners-heading">Project Members:</h2>
-			<div className="text-center">
+			<div className="flex flex-wrap items-center justify-center gap-x-[2.5em] gap-y-[2em]">
 				{PARTNERS.map((partner) => {
 					const logo = (
 						<img
@@ -58,17 +58,23 @@ export const PartnersStrip = () => (
 							alt={partner.name}
 							className={
 								partner.small
-									? "m-0 inline h-[60px] pr-[20px]"
-									: "m-0 inline h-[80px] pr-[20px]"
+									? "m-0 block h-[60px] max-w-[calc(100vw-40px)] object-contain"
+									: "m-0 block h-[80px] max-w-[calc(100vw-40px)] object-contain"
 							}
 						/>
 					);
 					return partner.href ? (
-						<a key={partner.name} href={partner.href} className="inline">
+						<a
+							key={partner.name}
+							href={partner.href}
+							className="block shrink-0"
+						>
 							{logo}
 						</a>
 					) : (
-						<span key={partner.name}>{logo}</span>
+						<span key={partner.name} className="block shrink-0">
+							{logo}
+						</span>
 					);
 				})}
 			</div>
