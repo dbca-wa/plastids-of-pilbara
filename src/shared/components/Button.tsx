@@ -22,8 +22,8 @@ const buttonClass = ({ variant = "default", big, wide }: StyleOptions = {}) =>
 	cn(
 		"inline-block cursor-pointer rounded-md border-0 text-center align-middle font-light tracking-[0.125em] whitespace-nowrap uppercase no-underline indent-[0.25em] transition-colors duration-200 hover:no-underline",
 		big
-			? "h-[2.65em] px-[1.75em] text-[1.2em] leading-[2.65em]"
-			: "h-[2.85em] px-[1.75em] text-[0.9em] leading-[2.85em]",
+			? "h-[2.65em] px-0 text-[1.2em] small:px-[1.75em] leading-[2.65em]"
+			: "h-[2.85em] px-0 text-[0.9em] small:px-[1.75em] leading-[2.85em]",
 		wide && "large:min-w-[12em]",
 		VARIANTS[variant],
 		// Links and buttons keep white text over the heading colour of the alt style.

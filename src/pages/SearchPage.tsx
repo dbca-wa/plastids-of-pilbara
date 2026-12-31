@@ -1,1 +1,3 @@
-export const SearchPage = () => <h2>Search</h2>;
+import { SearchView } from "@/features/search/components/SearchView";
+
+export const SearchPage = () => <SearchView />;
