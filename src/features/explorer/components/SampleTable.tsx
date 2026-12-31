@@ -18,10 +18,12 @@ const AVAILABLE_SEQUENCES = new Set(sequenceFiles);
 
 interface SampleTableProps {
 	samples: Sample[];
+	/** Text the search box starts with. */
+	initialQuery?: string;
 }
 
 /** Metadata for every sequenced sample, with links to the genome and read data. */
-export const SampleTable = ({ samples }: SampleTableProps) => {
+export const SampleTable = ({ samples, initialQuery }: SampleTableProps) => {
 	const [selected, setSelected] = useState<Sample | null>(null);
 	const rows = useMemo(() => sortByFamilyAndSpecies(samples), [samples]);
 
@@ -112,6 +114,7 @@ export const SampleTable = ({ samples }: SampleTableProps) => {
 				getRowKey={(row) => row.id}
 				maxHeight="600px"
 				caption="Sequenced samples"
+				initialQuery={initialQuery}
 			/>
 			<SampleDialog sample={selected} onClose={() => setSelected(null)} />
 		</>

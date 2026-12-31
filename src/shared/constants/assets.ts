@@ -9,6 +9,7 @@ export const IMAGES = {
 export const DATA_URLS = {
 	table: "/data/table.tsv",
 	tree: "/data/tree.tsv",
+	sequenceDatabase: "/data/sequence-db.bin",
 } as const;
 
 export const sequenceUrl = (filename: string): string =>

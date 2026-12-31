@@ -22,6 +22,8 @@ interface DataTableProps<T> {
 	maxHeight?: string;
 	caption: string;
 	className?: string;
+	/** Text the search box starts with. */
+	initialQuery?: string;
 }
 
 const SortArrows = ({
@@ -51,9 +53,10 @@ export const DataTable = <T,>({
 	maxHeight,
 	caption,
 	className,
+	initialQuery = "",
 }: DataTableProps<T>) => {
 	const searchId = useId();
-	const [query, setQuery] = useState("");
+	const [query, setQuery] = useState(initialQuery);
 	const [sort, setSort] = useState<SortState | null>(initialSort);
 
 	const texts = useMemo(

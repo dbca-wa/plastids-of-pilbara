@@ -3,7 +3,10 @@ import { Button, ButtonLink } from "@/shared/components/Button";
 import { PageHeader, Section } from "@/shared/components/layout/Section";
 import { ROUTES } from "@/shared/constants/routes";
 import { useSamples } from "@/shared/services/data/useSamples";
+import { useSequenceSearch } from "../hooks/useSequenceSearch";
+import { MIN_QUERY_LENGTH } from "../utils/kmer-search";
 import { MAX_SEQUENCE_LENGTH, parseSequenceInput } from "../utils/sequence";
+import { SearchResults } from "./SearchResults";
 
 type Notice = { kind: "error" | "info"; text: string } | null;
 
@@ -15,6 +18,9 @@ const GUIDELINES = [
 	"DNA bases that are not A|T|C|G will be treated as N",
 	"if the sequence is not FastA, all lines will be trimmed and concatenated for a single sequence",
 	`sequence size is limited to ${MAX_SEQUENCE_LENGTH >= 1_000_000 ? "1 million" : MAX_SEQUENCE_LENGTH} characters`,
+	`the sequence must be at least ${MIN_QUERY_LENGTH} bases long`,
+	"both strands are searched, so a reverse complement finds the same matches",
+	"the ten most similar sequences in the database are listed, best first",
 ];
 
 /** Sequence entry form: paste or upload a sequence and check it before searching. */
@@ -22,6 +28,7 @@ export const SearchView = () => {
 	const { data: samples } = useSamples();
 	const [text, setText] = useState("");
 	const [notice, setNotice] = useState<Notice>(null);
+	const { state, search } = useSequenceSearch();
 	const fileInput = useRef<HTMLInputElement>(null);
 
 	const handleFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -42,11 +49,25 @@ export const SearchView = () => {
 			setNotice({ kind: "error", text: result.error });
 			return;
 		}
-		setNotice({
-			kind: "info",
-			text: `Your sequence (${result.value.sequence.length.toLocaleString("en-AU")} bases) is valid, but searching the database is not available yet.`,
-		});
+		if (result.value.sequence.length < MIN_QUERY_LENGTH) {
+			setNotice({
+				kind: "error",
+				text: `The sequence is too short to search. Use at least ${MIN_QUERY_LENGTH} bases.`,
+			});
+			return;
+		}
+		setNotice(null);
+		search(result.value.sequence);
 	};
+	const busy = state.status === "downloading" || state.status === "searching";
+	const progress =
+		state.status === "downloading"
+			? state.loadedBytes > 0
+				? `Loading the sequence database (${(state.loadedBytes / 1_048_576).toFixed(0)} MB)…`
+				: "Loading the sequence database…"
+			: state.status === "searching"
+				? "Searching…"
+				: null;
 
 	return (
 		<Section
@@ -107,8 +128,20 @@ export const SearchView = () => {
 								Upload File
 							</Button>
 							&nbsp;OR&nbsp;
-							<Button onClick={submit}>Submit Sequence</Button>
+							<Button onClick={submit} disabled={busy}>
+								Submit Sequence
+							</Button>
 						</p>
+						{progress && (
+							<p role="status" className="text-center">
+								{progress}
+							</p>
+						)}
+						{state.status === "error" && (
+							<p role="alert" className="text-center text-[#b3261e]">
+								{state.message}
+							</p>
+						)}
 						{notice && (
 							<p
 								role={notice.kind === "error" ? "alert" : "status"}
@@ -120,6 +153,13 @@ export const SearchView = () => {
 							>
 								{notice.text}
 							</p>
+						)}
+						{state.status === "done" && samples && (
+							<SearchResults
+								outcome={state.outcome}
+								bases={state.bases}
+								samples={samples}
+							/>
 						)}
 						<h4>Search guidelines</h4>
 						<ul>
