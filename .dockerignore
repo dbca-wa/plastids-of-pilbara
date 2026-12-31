@@ -1,19 +1,24 @@
+# Repository metadata and files that are not part of the build.
 .git
 .gitignore
-.github/
-.dockerignore
 .DS_Store
-Dockerfile
+.vscode/
+.idea/
+.github/
+.docs/
+docs/
+kustomize/
+aks-bcs-prod-01.yaml
+az-aks-oim03.yaml
 LICENSE
 README.md
-.env
-kustomize/
-
-# The image bundles the committed js/ and css/ files directly - the build never
-# runs bun, so a local node_modules/ would only bloat the context.
+Dockerfile
+docker-bake.hcl
+nginx.conf.local
+# The build runs its own bun install, so local dependencies would only bloat
+# the context and risk pulling host-architecture files into a cross-arch build.
 node_modules/
-package.json
-bun.lock
-
-# Dependency tooling isn't needed in the build context.
-scripts/
+dist/
+e2e/
+coverage/
+# package.json and bun.lock are intentionally not listed - the build needs them.

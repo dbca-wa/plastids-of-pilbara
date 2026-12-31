@@ -1,30 +1,20 @@
 # syntax=docker/dockerfile:1
+# Stage 1: Install dependencies and build the static site into dist/.
+FROM oven/bun:1-alpine AS build
+WORKDIR /src
+ARG APP_VERSION=dev
+# Manifests first, so the install layer caches when only app code changes.
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+COPY index.html tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts ./
+COPY public/ ./public/
+COPY src/ ./src/
+# The version is baked into the bundle and shown in the app.
+RUN APP_VERSION="${APP_VERSION}" bun run build
+# Stage 2: Production nginx image with only the built site. dist/ is the only
+# thing copied across, so repository metadata (Dockerfile, nginx.conf, README,
+# source) can't end up in the webroot whatever .dockerignore says.
 
-# Stage 1: Assemble only the web-servable files into a clean directory, so repo
-# metadata (Dockerfile, .github, kustomize, scripts, node_modules, package.json,
-# bun.lock, README) can't end up in the webroot whatever .dockerignore says. The
-# site loads its libraries with plain <script> tags, so js/ and css/ are the
-# vendored files committed in the repo - there's no build or bundling step.
-FROM alpine:3.25 AS assets
-WORKDIR /assets
-# Root HTML pages.
-COPY data_explorer.html .
-COPY images.html .
-COPY index.html .
-COPY learn_more.html .
-COPY sequence_search.html .
-COPY test.html .
-COPY tree.html .
-COPY license.txt .
-# Asset directories.
-COPY css/ ./css/
-COPY js/ ./js/
-COPY data/ ./data/
-COPY fonts/ ./fonts/
-COPY html/ ./html/
-COPY images/ ./images/
-
-# Stage 2: Production nginx image with only the web assets.
 # The official nginx image is used rather than nginxinc/nginx-unprivileged, which
 # lags behind nginx security releases. The steps below reproduce the unprivileged
 # image's setup: no user directive, pid file and temp paths under /tmp (the only
@@ -33,28 +23,33 @@ COPY images/ ./images/
 # publishes the same nginx version.
 FROM nginx:1.31.11-alpine
 # Also applies Alpine security updates the base image has not picked up yet
-# (e.g. brotli-libs 1.2.1-r0 for CVE-2026-111497, curl, expat, libx11).
+# (e.g. brotli-libs 1.2.1-r0 for CVE-2026-111497, curl, expat).
+# APK_CACHE_BUST is set per CI run so the GHA layer cache can't replay an old
+# upgrade: the base tag's digest rarely changes, so without it this layer stays
+# cached and new Alpine fixes never get installed.
+ARG APK_CACHE_BUST=
 USER root
-RUN apk upgrade --no-cache \
+RUN echo "apk cache bust: ${APK_CACHE_BUST}" && apk upgrade --no-cache \
     && sed -i -e '/^user /d' -e 's,/run/nginx.pid,/tmp/nginx.pid,' \
-        -e '/^http {/a proxy_temp_path /tmp/proxy_temp;' \
-        -e '/^http {/a client_body_temp_path /tmp/client_temp;' \
-        -e '/^http {/a fastcgi_temp_path /tmp/fastcgi_temp;' \
-        -e '/^http {/a uwsgi_temp_path /tmp/uwsgi_temp;' \
-        -e '/^http {/a scgi_temp_path /tmp/scgi_temp;' \
-        /etc/nginx/nginx.conf \
+    -e '/^http {/a proxy_temp_path /tmp/proxy_temp;' \
+    -e '/^http {/a client_body_temp_path /tmp/client_temp;' \
+    -e '/^http {/a fastcgi_temp_path /tmp/fastcgi_temp;' \
+    -e '/^http {/a uwsgi_temp_path /tmp/uwsgi_temp;' \
+    -e '/^http {/a scgi_temp_path /tmp/scgi_temp;' \
+    /etc/nginx/nginx.conf \
     && sed -i 's/listen\(.*\)80;/listen\18080;/' /etc/nginx/conf.d/default.conf \
     && chown -R 101:0 /var/cache/nginx /etc/nginx/conf.d \
     && chmod -R g+w /var/cache/nginx /etc/nginx/conf.d
 ENV HOME=/var/cache/nginx
-EXPOSE 8080
+EXPOSE 8080 8081
 USER 101
 LABEL org.opencontainers.image.authors=asi@dbca.wa.gov.au
 LABEL org.opencontainers.image.source=https://github.com/dbca-wa/plastids-of-pilbara
 LABEL org.opencontainers.image.description="Plastids of the Pilbara"
-LABEL org.opencontainers.image.licenses=Apache-2.0,MIT
+LABEL org.opencontainers.image.licenses=MIT
 LABEL org.opencontainers.image.title=plastidsofthepilbara
 LABEL org.opencontainers.image.url="https://github.com/dbca-wa/plastids-of-pilbara"
-LABEL org.opencontainers.image.version=1.0.5
+LABEL org.opencontainers.image.version=1.1.0
 
-COPY --from=assets /assets/ /usr/share/nginx/html/
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /src/dist/ /usr/share/nginx/html/

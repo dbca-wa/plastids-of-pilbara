@@ -37,6 +37,9 @@ export default defineConfig({
 		// A dedicated folder keeps built files apart from the data and images.
 		assetsDir: "static",
 		chunkSizeWarningLimit: 700,
+		// Keep small fonts as files so the content security policy can stay
+		// font-src 'self' without allowing data: URLs.
+		assetsInlineLimit: 0,
 	},
 	test: {
 		environment: "jsdom",
