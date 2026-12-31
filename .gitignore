@@ -1,57 +1,18 @@
-
-
-# IDE files
+# Docs / files related to local dev
+.docs
+# Jetbrains
 .idea/
 .vscode/
-*.swp
-*.swo
-
-# OS files
+# anything with local in name
+*local*
+node_modules/
 .DS_Store
 Thumbs.db
-
-# Local development
-*local*
-*.local
-.env.local
-
-# Node.js (if you ever add build tools)
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Logs
 *.log
-logs/
-
-# Runtime data
-pids/
-*.pid
-*.seed
-*.pid.lock
-
-# Coverage directory used by tools like istanbul
-coverage/
-
-# Temporary folders
-tmp/
-temp/
-
-# Git
-.git/
-
-# Backup files
-*.backup
-*.bak
-*~
-
-# Security sensitive files (if any)
+# Environment files
 .env
-secrets/
-private/
-
-# Build artifacts (if you add build process later)
+# Build and test output
 dist/
-build/
-.cache/
+e2e/
+*.tsbuildinfo
+coverage/

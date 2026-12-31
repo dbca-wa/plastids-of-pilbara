@@ -66,9 +66,6 @@ spec:
           volumeMounts:
             - mountPath: /tmp
               name: tmpfs-ram
-            - mountPath: /etc/nginx/conf.d
-              name: default-conf
-              readOnly: true
       volumes:
         - name: tmpfs-ram
           emptyDir:

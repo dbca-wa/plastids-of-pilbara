@@ -10,7 +10,6 @@ labels:
     pairs:
       environment: prod
 patches:
-  - path: deployment_patch.yaml
   - path: deployment_hpa_patch.yaml
   - path: service_patch.yaml
 images:
