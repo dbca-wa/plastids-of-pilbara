@@ -1,1 +1,3 @@
-export const ExplorerPage = () => <h2>Explorer</h2>;
+import { ExplorerView } from "@/features/explorer/components/ExplorerView";
+
+export const ExplorerPage = () => <ExplorerView />;
