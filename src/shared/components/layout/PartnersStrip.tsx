@@ -50,7 +50,7 @@ export const PartnersStrip = () => (
 	>
 		<Container>
 			<h2 id="partners-heading">Project Members:</h2>
-			<div className="mx-auto flex max-w-[820px] flex-wrap items-center justify-center gap-x-[2.5em] gap-y-[2em]">
+			<div className="mx-auto flex max-w-[840px] flex-wrap items-center justify-center gap-x-[40px] gap-y-[30px]">
 				{PARTNERS.map((partner) => {
 					const logo = (
 						<img
