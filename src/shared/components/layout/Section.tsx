@@ -10,7 +10,7 @@ interface SectionProps {
 	className?: string;
 }
 
-/** White content band with the department's generous vertical padding. */
+/** White content band with generous vertical padding. */
 export const Section = ({ id, header, children, className }: SectionProps) => (
 	<section
 		id={id}

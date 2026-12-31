@@ -17,7 +17,7 @@ const VARIANTS: Record<Variant, string> = {
 	alt: "bg-transparent text-heading shadow-[inset_0_0_0_1px_var(--color-line)] hover:bg-tint active:bg-[rgb(144_144_144_/_0.2)]",
 };
 
-/** Class names for the department's uppercase, rounded button style. */
+/** Class names for the uppercase, rounded button style. */
 const buttonClass = ({ variant = "default", big, wide }: StyleOptions = {}) =>
 	cn(
 		"inline-block cursor-pointer rounded-md border-0 text-center align-middle font-light tracking-[0.125em] whitespace-nowrap uppercase no-underline indent-[0.25em] transition-colors duration-200 hover:no-underline",
