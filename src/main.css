@@ -17,9 +17,11 @@
 
 	--font-sans: "Roboto", Helvetica, sans-serif;
 
-	--color-accent: #629dd1;
-	--color-accent-light: #76a9d7;
-	--color-accent-dark: #4e91cb;
+	--color-accent: #2f6fa3;
+	--color-accent-light: #3a7fb8;
+	--color-accent-on-dark: #8ab8e0;
+	--color-muted: #66707a;
+	--color-accent-dark: #265d89;
 	--color-ink: #555f66;
 	--color-heading: #666f77;
 	--color-dark: #192024;

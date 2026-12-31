@@ -39,7 +39,7 @@ export const PageHeader = ({ title, subtitle }: PageHeaderProps) => (
 			{title}
 		</h2>
 		{subtitle && (
-			<p className="mt-[-0.5em] mb-[2em] text-[1.25em] leading-[1.5em] text-[#bbb] medium:mt-[-1em] medium:text-[1.5em]">
+			<p className="mt-[-0.5em] mb-[2em] text-[1.25em] leading-[1.5em] text-muted medium:mt-[-1em] medium:text-[1.5em]">
 				{subtitle}
 			</p>
 		)}

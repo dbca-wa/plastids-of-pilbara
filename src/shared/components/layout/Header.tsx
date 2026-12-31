@@ -65,8 +65,8 @@ export const Header = () => {
 									to={to}
 									className={({ isActive }) =>
 										cn(
-											"inline-block text-white no-underline transition-colors duration-200 hover:text-accent-light",
-											isActive && "text-accent-light",
+											"inline-block text-white no-underline transition-colors duration-200 hover:text-accent-on-dark",
+											isActive && "text-accent-on-dark",
 										)
 									}
 								>
