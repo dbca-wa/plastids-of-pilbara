@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { IMAGES } from "@/shared/constants/assets";
 import { ROUTES } from "@/shared/constants/routes";
+import { APP_VERSION } from "@/shared/constants/version";
 import { useSampleStats } from "@/shared/services/data/useSamples";
 
 export const LearnContent = () => {
@@ -427,6 +428,9 @@ export const LearnContent = () => {
 					</li>
 				</ol>
 			</section>
+			<p className="mt-[2em] text-[0.9em] text-muted" data-testid="app-version">
+				v{APP_VERSION}
+			</p>
 		</>
 	);
 };
