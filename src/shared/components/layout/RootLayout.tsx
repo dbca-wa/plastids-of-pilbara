@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from "react-router";
+import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { PartnersFooter } from "./PartnersFooter";
+import { PartnersStrip } from "./PartnersStrip";
 
 export const RootLayout = () => (
 	<div className="flex min-h-screen flex-col large:pt-[3em]">
@@ -8,7 +9,8 @@ export const RootLayout = () => (
 		<main className="flex-1">
 			<Outlet />
 		</main>
-		<PartnersFooter />
+		<PartnersStrip />
+		<Footer />
 		<ScrollRestoration />
 	</div>
 );

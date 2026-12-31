@@ -43,10 +43,10 @@ export const Header = () => {
 		<>
 			<header
 				id="header"
-				className="fixed top-0 left-0 z-[10000] hidden h-[3em] w-full cursor-default bg-[var(--app-bar-bg,#fff)] leading-[3em] text-ink shadow-[0_0_0.1em_0_rgba(0,0,0,0.25)] large:block"
+				className="fixed top-0 left-0 z-[10000] hidden h-[3em] w-full cursor-default bg-[var(--app-bar-bg,#212529)] leading-[3em] text-white shadow-[0_0_0.1em_0_rgba(0,0,0,0.25)] large:block"
 			>
-				<h1 className="absolute top-0 left-[1.25em] m-0 h-[inherit] p-0 leading-[inherit] font-medium text-heading">
-					<Link to={ROUTES.HOME} className="text-[1.25em]">
+				<h1 className="absolute top-0 left-[1.25em] m-0 h-[inherit] p-0 leading-[inherit] font-medium text-white">
+					<Link to={ROUTES.HOME} className="text-[1.25em] text-white">
 						<FontAwesomeIcon icon={faHouse} size="lg" className="mr-[0.3em]" />
 						Home
 					</Link>
@@ -65,8 +65,8 @@ export const Header = () => {
 									to={to}
 									className={({ isActive }) =>
 										cn(
-											"inline-block text-ink no-underline transition-colors duration-200 hover:text-accent",
-											isActive && "text-accent",
+											"inline-block text-white no-underline transition-colors duration-200 hover:text-accent-light",
+											isActive && "text-accent-light",
 										)
 									}
 								>

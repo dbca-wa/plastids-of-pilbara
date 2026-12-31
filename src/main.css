@@ -30,7 +30,7 @@
 
 /* The header and footer share one background so the two always match. */
 :root {
-	--app-bar-bg: #ffffff;
+	--app-bar-bg: #212529;
 }
 
 @layer base {

@@ -9,3 +9,13 @@ export const useSamples = () =>
 		queryKey: ["samples"],
 		queryFn: () => fetchTsv<Sample>(DATA_URLS.table),
 	});
+
+/** Totals derived from the sample table; undefined until it has loaded. */
+export const useSampleStats = () => {
+	const { data } = useSamples();
+	if (!data) return undefined;
+	return {
+		sampleCount: data.length,
+		speciesCount: new Set(data.map((sample) => sample.name)).size,
+	};
+};
